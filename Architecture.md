@@ -33,6 +33,9 @@ and [pins](https://github.com/RossGraeber/OAC/blob/main/docs/planning/PINS.md); 
 
 ## Trust and ownership
 
+[Communication](Communication) follows a message and reply through these layers.
+[Security](Security) explains the checks at each boundary and current evidence gaps.
+
 The harness owns inference, provider authentication, context, tools, and policy.
 OAC's design owns message delivery and enforceable sender provenance.
 Authenticated peer messages remain untrusted content.

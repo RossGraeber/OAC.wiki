@@ -17,6 +17,8 @@ gate verdicts, and unresolved findings.
 |---|---|
 | [🧭 Getting started](Getting-Started) | Explore the repository and make a first contribution |
 | [🏗️ Architecture](Architecture) | Messaging layers and project boundaries |
+| [📨 Communication](Communication) | Message flow, addressing, replies, and delivery semantics |
+| [🔐 Security](Security) | Identity, authorization, trust boundaries, and remaining risks |
 | [🛠️ Tooling & credits](Tooling-and-Credits) | Third-party projects, including herdr |
 | [📺 Brand assets](https://github.com/RossGraeber/OAC/blob/main/docs/assets/README.md) | SVG, plain text, and ANSI character-art logo |
 | [🧪 Gate evidence](https://github.com/RossGraeber/OAC/blob/main/docs/planning/gates/README.md) | Recorded validation experiments |
