@@ -70,8 +70,7 @@ All three sit inside one OS user. A second real account has not been tested (`RI
   tracked in #414.
 - `OAC_SCOPE` is a test-isolation namespace that changes no check. `oac start` refuses it, because the device key is the
   user's one in every namespace.
-- A detached Windows daemon (`oac start --detach`) has no console: its log goes nowhere, and it has no clean shutdown until
-  G10 adds `oac stop`.
+- A detached daemon (`oac start --detach`) writes no log (its stderr is discarded) on every platform; on Windows it has no clean shutdown and can only be killed. `oac stop` is G10.
 
 ## Tampering, freshness, and replay
 

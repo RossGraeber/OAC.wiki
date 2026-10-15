@@ -17,14 +17,12 @@ oac mcp-shim --harness claude      # a harness starts this; do not type it by ha
 
 `oac start` takes the device key from your operating-system credential store, or from the encrypted file where no
 credential service exists. Running it on a real device is an operator step, not part of the automated checks. `oac start`
-refuses to run while `OAC_SCOPE` is set; that variable is for tests only. A detached daemon has no console, so its log goes
-nowhere, and there is no `oac stop` until G10.
+refuses to run while `OAC_SCOPE` is set; that variable is for tests only. A detached daemon writes no log (its stderr is discarded) on every platform; on Windows it also has no clean shutdown and can only be killed; `oac stop` is G10.
 
 **Known issue (fix pending).** `oac start` panics when it starts the real Zenoh transport, with "Zenoh runtime doesn't
 support Tokio's current thread scheduler" (reported from G9 Leg C; not reproduced in this sweep). `serve_in_foreground`
 builds a current-thread runtime, and the tests use the in-memory transport. The fix, a multi-thread runtime with one
-worker, is pending the lead's approval of Tokio's `rt-multi-thread` feature. Until it merges, `oac start` with the Zenoh
-transport is not usable.
+worker, is pending the lead's approval of Tokio's `rt-multi-thread` feature. Until it merges, `oac start`, in the foreground and with `--detach`, is not usable at all.
 
 ## The default check
 

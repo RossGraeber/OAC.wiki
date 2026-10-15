@@ -31,8 +31,7 @@ merged). It is an overview and not normative: the specification in `spec/` in th
 - **Adapter and transport code**: the Claude adapter (`adapters/claude`), the Codex adapter (`adapters/codex`), and the
   Zenoh transport (`transports/zenoh`), with contract and conformance tests.
 - **Interfaces 0.9** (PR #408): IFC-TRN-118 and IFC-TRN-119 (declared payload size and reliability), IFC-TRN-120 to
-  IFC-TRN-125 (carrier appearance and the core's announcements). The headers of interfaces 0.9, security 0.5 and
-  session-channels 0.3 are being flipped to "in force" by PR #418 (open, lead approval).
+  IFC-TRN-125 (carrier appearance and the core's announcements). Interfaces 0.9, security 0.5 and session-channels 0.3 are in force (PRs #408 and #418).
 
 The daemon test (`cli/tests/daemon.rs`) runs the daemon, the shim and the hook as real processes on Windows. The live
 run is different: a Claude Code session started through `oac`, and `oac start` on a real device key, are operator steps.
@@ -41,10 +40,8 @@ run is different: a Claude Code session started through `oac`, and `oac start` o
 
 - **Known issue (fix pending):** `oac start` panics when it starts the real Zenoh transport, with "Zenoh runtime doesn't
   support Tokio's current thread scheduler" (reported from G9 Leg C; not reproduced in this sweep). The fix is a
-  multi-thread runtime with one worker, pending the lead's approval of Tokio's `rt-multi-thread` feature. The in-memory
-  transport is unaffected.
-- **`oac status`, `oac sessions`, `oac doctor` and `oac stop`** (G10). A detached Windows daemon has no console, so it
-  writes no log and has no clean shutdown until G10; it can only be killed.
+  multi-thread runtime with one worker, pending the lead's approval of Tokio's `rt-multi-thread` feature. Until it merges, `oac start`, in the foreground and with `--detach`, is not usable at all.
+- **`oac status`, `oac sessions`, `oac doctor` and `oac stop`** (G10). A detached daemon writes no log (its stderr is discarded) on every platform; on Windows it also has no clean shutdown and can only be killed. `oac stop` is G10.
 - **Residuals in the daemon's code:** the hook connection lingers at most 3 seconds; the outbound relay bound is per
   stall, not hard (tracked in #414).
 - **The live legs:** operator runs; the live Claude Code leg has not run. The daemon test (`cli/tests/daemon.rs`) runs on Windows and Linux.
