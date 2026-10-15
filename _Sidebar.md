@@ -1,6 +1,9 @@
 **[Open Agent Channels](Home)**
 
 - [🧭 Getting started](Getting-Started)
+- [📍 Current status](Current-Status)
+- [🔨 Build and test](Build-and-Test)
+- [🪝 Claude Code hook](Claude-Code-Hook)
 - [🏗️ Architecture](Architecture)
 - [📨 Communication](Communication)
 - [🔐 Security](Security)

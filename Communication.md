@@ -1,7 +1,7 @@
 # Communication
 
-This guide describes the planned application. OAC is currently in its provider and
-transport spike stage, before a released CLI. [Status](https://github.com/RossGraeber/OAC/blob/main/docs/planning/STATUS.md)
+This guide describes the design. OAC is pre-release, with Stage 4 open, and has no released CLI.
+[Current status](Current-Status) lists what is merged, and the [status ledger](https://github.com/RossGraeber/OAC/blob/main/docs/planning/STATUS.md)
 records what the experiments have verified.
 
 ## Message flow
@@ -77,7 +77,7 @@ The local design shares a daemon under the same OS user. The LAN design adds
 device pairing and encrypted transport; federation is deferred.
 See the [CLI/deployment plan](https://github.com/RossGraeber/OAC/blob/main/docs/planning/v0.1/08-cli-and-deployment.md).
 
-G1/G2 validate provider input mechanisms, G3 a transport spike, and G4 MCP-era
-coexistence. These experiments do not prove that eventual OAC adapters implement the
-complete flow. Review [gate evidence](https://github.com/RossGraeber/OAC/blob/main/docs/planning/gates/README.md)
+Gates G1 to G5 have PASS verdicts: G1 and G2 validate provider input mechanisms, G3 the
+Zenoh transport, G4 MCP-era coexistence, and G5 provenance. These experiments do not prove
+that OAC's adapters implement the complete flow, and the live end-to-end flow has not run on `main`. Review [gate evidence](https://github.com/RossGraeber/OAC/blob/main/docs/planning/gates/README.md)
 and [Security](Security) for limitations.
