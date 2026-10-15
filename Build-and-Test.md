@@ -20,6 +20,12 @@ credential service exists. Running it on a real device is an operator step, not 
 refuses to run while `OAC_SCOPE` is set; that variable is for tests only. A detached daemon has no console, so its log goes
 nowhere, and there is no `oac stop` until G10.
 
+**Known issue (fix pending).** `oac start` panics when it starts the real Zenoh transport, with "Zenoh runtime doesn't
+support Tokio's current thread scheduler" (reported from G9 Leg C; not reproduced in this sweep). `serve_in_foreground`
+builds a current-thread runtime, and the tests use the in-memory transport. The fix, a multi-thread runtime with one
+worker, is pending the lead's approval of Tokio's `rt-multi-thread` feature. Until it merges, `oac start` with the Zenoh
+transport is not usable.
+
 ## The default check
 
 There is no GitHub-hosted CI. The checks run on your machine:

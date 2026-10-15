@@ -39,6 +39,10 @@ run is different: a Claude Code session started through `oac`, and `oac start` o
 
 ## Not on `main` yet, or not run
 
+- **Known issue (fix pending):** `oac start` panics when it starts the real Zenoh transport, with "Zenoh runtime doesn't
+  support Tokio's current thread scheduler" (reported from G9 Leg C; not reproduced in this sweep). The fix is a
+  multi-thread runtime with one worker, pending the lead's approval of Tokio's `rt-multi-thread` feature. The in-memory
+  transport is unaffected.
 - **`oac status`, `oac sessions`, `oac doctor` and `oac stop`** (G10). A detached Windows daemon has no console, so it
   writes no log and has no clean shutdown until G10; it can only be killed.
 - **Residuals in the daemon's code:** the hook connection lingers at most 3 seconds; the outbound relay bound is per
