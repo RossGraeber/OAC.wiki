@@ -1,8 +1,8 @@
 # Current status
 
 This page summarises [the status ledger](https://github.com/RossGraeber/OAC/blob/main/docs/planning/STATUS.md),
-which is the authoritative record. It was last checked against `main` on 2026-10-15 (`d4dd31b`, PR #411 merged).
-It is an overview and not normative: the specification in `spec/` in the repository is.
+which is the authoritative record. It was last checked against `main` at `ff63f4f` (2026-10-15; PR #408 and PR #413
+merged). It is an overview and not normative: the specification in `spec/` in the repository is.
 
 ## Stage and gate verdicts
 
@@ -15,8 +15,13 @@ It is an overview and not normative: the specification in `spec/` in the reposit
 
 ## What is on `main`
 
-- **`oac hook`** (PR #405): the Claude Code `SessionStart` hook handler. See [Claude Code hook](Claude-Code-Hook).
-- **Device key store** (PR #407): the operating system's credential store, or an encrypted file where none exists.
+- **`oac start`** (PR #413): runs the per-device daemon in the foreground, or with `--detach` in the background. A second
+  start reports that a daemon is already running. It refuses to run while the test-isolation variable `OAC_SCOPE` is set.
+- **`oac mcp-shim --harness <claude|codex>`** (PR #413): the stdio server a harness starts. It relays bytes to that
+  harness's endpoint on the daemon. With no daemon running, it says to run `oac start`.
+- **`oac hook`** (PR #405, connected to the daemon by PR #413): the Claude Code `SessionStart` hook handler. See
+  [Claude Code hook](Claude-Code-Hook).
+- **Device key store** (PRs #315 and #407): the operating system's credential store, or an encrypted file where none exists.
 - **Peer observation** (PR #410): which harness process a local connection belongs to, read from the operating system
   (Windows and Linux; macOS is written but not built).
 - **Local IPC** (PR #411): a per-user named pipe on Windows or a per-user socket on Unix, with operating-system peer
@@ -24,13 +29,21 @@ It is an overview and not normative: the specification in `spec/` in the reposit
 - **Core library** (`core/`, crate `oac-core`): envelope, signing, replay, pairing, presence, receipt and sealing logic,
   with tests in `core/tests`.
 - **Adapter and transport code**: the Claude adapter (`adapters/claude`), the Codex adapter (`adapters/codex`), and the
-  Zenoh transport (`transports/zenoh`), with contract and conformance tests. Their live end-to-end flow has not been run
-  on `main`.
+  Zenoh transport (`transports/zenoh`), with contract and conformance tests.
+- **Interfaces 0.9** (PR #408): IFC-TRN-118 and IFC-TRN-119 (declared payload size and reliability), IFC-TRN-120 to
+  IFC-TRN-125 (carrier appearance and the core's announcements). The headers of interfaces 0.9, security 0.5 and
+  session-channels 0.3 are being flipped to "in force" by PR #418 (open, lead approval).
 
-## Not on `main` yet
+The daemon test (`cli/tests/daemon.rs`) runs the daemon, the shim and the hook as real processes on Windows. The live
+run is different: a Claude Code session started through `oac`, and `oac start` on a real device key, are operator steps.
 
-- The **daemon**, `oac start` and `oac mcp-shim` (PR #413, open). Until it merges, the `oac` binary has no connection to a
-  daemon, so no message is delivered end to end by the binary. These commands will be documented after #413 merges.
-- **Interfaces 0.9** (PR #408, open).
+## Not on `main` yet, or not run
+
+- **`oac status`, `oac sessions`, `oac doctor` and `oac stop`** (G10). A detached Windows daemon has no console, so it
+  writes no log and has no clean shutdown until G10; it can only be killed.
+- **Residuals in the daemon's code:** the hook connection lingers at most 3 seconds; the outbound relay bound is per
+  stall, not hard (tracked in #414).
+- **The live legs:** operator runs; the live Claude Code leg has not run. The daemon test (`cli/tests/daemon.rs`) runs on Windows and Linux.
+- **The Codex endpoint:** there is no Codex adapter until G7 and G8.
 
 Do not read this page as a released product. There is no release yet.

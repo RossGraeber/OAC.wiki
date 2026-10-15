@@ -1,11 +1,24 @@
 # Build and test
 
-These are the repository's own commands, as of `main` on 2026-10-15. OAC has no release package yet.
+These are the repository's own commands, as of `main` at `ff63f4f` (2026-10-15). OAC has no release package yet.
 
 ## Toolchain and binary
 
 - `rust-toolchain.toml` pins Rust `1.98.1`. Rustup selects it automatically.
-- `cargo build -p oac-cli` builds the `oac` binary (crate `oac-cli`, `cli/Cargo.toml`).
+- `cargo build -p oac-cli` builds the `oac` binary (crate `oac-cli`, `cli/Cargo.toml`), at `target/debug/oac` (`oac.exe` on Windows).
+
+## Run the daemon locally (operator step)
+
+```sh
+oac start                          # the daemon, in the foreground; Ctrl-C stops it
+oac start --detach                 # in the background; returns once it serves (best effort on Windows)
+oac mcp-shim --harness claude      # a harness starts this; do not type it by hand
+```
+
+`oac start` takes the device key from your operating-system credential store, or from the encrypted file where no
+credential service exists. Running it on a real device is an operator step, not part of the automated checks. `oac start`
+refuses to run while `OAC_SCOPE` is set; that variable is for tests only. A detached daemon has no console, so its log goes
+nowhere, and there is no `oac stop` until G10.
 
 ## The default check
 
