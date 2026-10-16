@@ -1,7 +1,7 @@
 # Current status
 
 This page summarises [the status ledger](https://github.com/RossGraeber/OAC/blob/main/docs/planning/STATUS.md),
-which is the authoritative record. It was last checked against `main` at `ff63f4f` (2026-10-15; PR #408 and PR #413
+which is the authoritative record. It was last checked against `main` at `bcc84ad` (2026-10-15; PR #408, PR #413, PR #424 and PR #425
 merged). It is an overview and not normative: the specification in `spec/` in the repository is.
 
 ## Stage and gate verdicts

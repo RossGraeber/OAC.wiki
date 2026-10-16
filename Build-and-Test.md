@@ -1,6 +1,6 @@
 # Build and test
 
-These are the repository's own commands, as of `main` at `ff63f4f` (2026-10-15). OAC has no release package yet.
+These are the repository's own commands, as of `main` at `bcc84ad` (2026-10-15). OAC has no release package yet.
 
 ## Toolchain and binary
 
