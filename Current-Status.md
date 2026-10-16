@@ -16,7 +16,7 @@ merged). It is an overview and not normative: the specification in `spec/` in th
 ## What is on `main`
 
 - **`oac start`** (PR #413): runs the per-device daemon in the foreground, or with `--detach` in the background. A second
-  start reports that a daemon is already running. It refuses to run while the test-isolation variable `OAC_SCOPE` is set.
+  start reports that a daemon is already running. It refuses to run while the test-isolation variable `OAC_SCOPE` is set. Since PR #425 it serves on a multi-thread Tokio runtime, which the real Zenoh transport requires, so it works on the real transport.
 - **`oac mcp-shim --harness <claude|codex>`** (PR #413): the stdio server a harness starts. It relays bytes to that
   harness's endpoint on the daemon. With no daemon running, it says to run `oac start`.
 - **`oac hook`** (PR #405, connected to the daemon by PR #413): the Claude Code `SessionStart` hook handler. See
@@ -38,9 +38,6 @@ run is different: a Claude Code session started through `oac`, and `oac start` o
 
 ## Not on `main` yet, or not run
 
-- **Known issue (fix pending):** `oac start` panics when it starts the real Zenoh transport, with "Zenoh runtime doesn't
-  support Tokio's current thread scheduler" (reported from G9 Leg C; not reproduced in this sweep). The fix is a
-  multi-thread runtime with one worker, pending the lead's approval of Tokio's `rt-multi-thread` feature. Until it merges, `oac start`, in the foreground and with `--detach`, is not usable at all.
 - **`oac status`, `oac sessions`, `oac doctor` and `oac stop`** (G10). A detached daemon writes no log (its stderr is discarded) on every platform; on Windows it also has no clean shutdown and can only be killed. `oac stop` is G10.
 - **Residuals in the daemon's code:** the hook connection lingers at most 3 seconds; the outbound relay bound is per
   stall, not hard (tracked in #414).
