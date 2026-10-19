@@ -31,7 +31,7 @@ merged). It is an overview and not normative: the specification in `spec/` in th
 - **Adapter and transport code**: the Claude adapter (`adapters/claude`), the Codex adapter (`adapters/codex`), and the
   Zenoh transport (`transports/zenoh`), with contract and conformance tests.
 - **Interfaces 0.9** (PR #408): IFC-TRN-118 and IFC-TRN-119 (declared payload size and reliability), IFC-TRN-120 to
-  IFC-TRN-125 (carrier appearance and the core's announcements). Interfaces 0.9, security 0.5 and session-channels 0.3 are in force (PRs #408 and #418).
+  IFC-TRN-125 (carrier appearance and the core's announcements). Interfaces 0.11 (0.10 from PR #424, 0.11 from PR #427), security 0.6 and session-channels 0.4 (PR #427), and the MCP binding 0.4 (PR #424) are in force.
 
 The daemon test (`cli/tests/daemon.rs`) runs the daemon, the shim and the hook as real processes on Windows. The live
 run is different: a Claude Code session started through `oac`, and `oac start` on a real device key, are operator steps.
