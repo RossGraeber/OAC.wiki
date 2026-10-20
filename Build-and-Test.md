@@ -1,6 +1,6 @@
 # Build and test
 
-These are the repository's own commands, as of `main` at `bcc84ad` (2026-10-15). OAC has no release package yet.
+These are the repository's own commands, as of `main` on 2026-10-20 (G10 verbs merged). OAC has no release package yet.
 
 ## Toolchain and binary
 
@@ -12,12 +12,18 @@ These are the repository's own commands, as of `main` at `bcc84ad` (2026-10-15).
 ```sh
 oac start                          # the daemon, in the foreground; Ctrl-C stops it
 oac start --detach                 # in the background; returns once it serves (best effort on Windows)
+oac status [--json]                # running? pid, version, uptime, device id, transport and adapter health
+oac sessions [--json]              # this device's own sessions
+oac doctor [--json]                # preflight checks; exit 1 only if one FAILs
+oac stop [--json]                  # clean stop over the control endpoint (about 15 s; never kills)
 oac mcp-shim --harness claude      # a harness starts this; do not type it by hand
 ```
 
+Exit codes of `stop`, `status`, `sessions` and `doctor`: `0` ok (`stop` also when no daemon ran), `1` failed or timed out, `2` usage, `3` the daemon is not running (`status`, `sessions`), `4` unreachable or incompatible (another user's endpoint, busy, another control-protocol version). `--json` prints one object with `"oac_cli":1` on standard output; diagnostics go to standard error. Details: section 5 of [CLI and deployment](https://github.com/RossGraeber/OAC/blob/main/docs/planning/v0.1/08-cli-and-deployment.md).
+
 `oac start` takes the device key from your operating-system credential store, or from the encrypted file where no
 credential service exists. Running it on a real device is an operator step, not part of the automated checks. `oac start`
-refuses to run while `OAC_SCOPE` is set; that variable is for tests only. A detached daemon writes no log (its stderr is discarded) on every platform; on Windows it also has no clean shutdown and can only be killed; `oac stop` is G10.
+refuses to run while `OAC_SCOPE` is set; that variable is for tests only. The daemon's log lines go to standard error and to a file that survives a crash (it is private to your user and rotated at 1 MiB; `oac start --help` prints its path). `oac stop` is the clean way to end a detached daemon.
 
 Since PR #425 `oac start` serves on a multi-thread Tokio runtime (the reference transport refuses a current-thread one), so it works on the real Zenoh transport, in the foreground and with `--detach`.
 
