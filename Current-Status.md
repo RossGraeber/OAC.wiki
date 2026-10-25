@@ -31,7 +31,7 @@ which is the authoritative record. It was last checked against `main` on 2026-10
 - **Adapter and transport code**: the Claude adapter (`adapters/claude`), the Codex adapter (`adapters/codex`), and the
   Zenoh transport (`transports/zenoh`), with contract and conformance tests.
 - **Interfaces 0.9** (PR #408): IFC-TRN-118 and IFC-TRN-119 (declared payload size and reliability), IFC-TRN-120 to
-  IFC-TRN-125 (carrier appearance and the core's announcements). Interfaces 0.11 (0.10 from PR #424, 0.11 from PR #427), security 0.7 (PR #439; 0.6 from PR #427) and session-channels 0.4 (PR #427), and the MCP binding 0.4 (PR #424) are in force.
+  IFC-TRN-125 (carrier appearance and the core's announcements). Interfaces 0.11 (0.10 from PR #424, 0.11 from PR #427), security 0.7 (PR #439; 0.6 from PR #427) and session-channels 0.4 (PR #427), and the MCP binding 0.5 (PR #454; 0.4 from PR #424) are in force.
 
 The daemon test (`cli/tests/daemon.rs`) runs the daemon, the shim and the hook as real processes on Windows. The live
 check of the G10 verbs (`start --detach`, `status`, `sessions` with a real Claude Code print-mode session, `doctor`, `stop`) passed on Windows on 2026-10-20; on WSL only `oac doctor` ran (no device key there yet). Limits are in the status ledger.
