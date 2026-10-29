@@ -1,7 +1,7 @@
 # Current status
 
 This page summarises [the status ledger](https://github.com/RossGraeber/OAC/blob/main/docs/planning/STATUS.md),
-which is the authoritative record. It was last checked against `main` on 2026-10-20 (the G10 verbs, PRs #440, #442, #444, #446 and #447, merged, with the G10 documentation close-out; earlier: PR #408, PR #413, PR #424 and PR #425). It is an overview and not normative: the specification in `spec/` in the repository is.
+which is the authoritative record. It was last checked against `main` on 2026-10-29 (the G8 Codex pairing, PRs #451 to #455, #459 and #461; earlier: the G10 verbs, PRs #440, #442, #444, #446 and #447, and PR #408, PR #413, PR #424 and PR #425). It is an overview and not normative: the specification in `spec/` in the repository is.
 
 ## Stage and gate verdicts
 
@@ -30,6 +30,14 @@ which is the authoritative record. It was last checked against `main` on 2026-10
   with tests in `core/tests`.
 - **Adapter and transport code**: the Claude adapter (`adapters/claude`), the Codex adapter (`adapters/codex`), and the
   Zenoh transport (`transports/zenoh`), with contract and conformance tests.
+- **Codex pairing and the daemon's Codex endpoint** (G8, #69 and #433; PRs #451 to #455 and #459): a Codex session is
+  refused until it pairs by the issued-value flow of the MCP binding (section 4.5), then can send and reply. The name the
+  OAC server is registered under in Codex is the daemon setting `OAC_CODEX_REGISTERED_NAME` (default `oac`).
+- **The G8 live leg** (PR #461): a herdr-driven run on Windows on 2026-10-29 (Codex 0.165.0, Claude Code 2.1.312)
+  showed the pairing, a Codex-to-Claude send, three Claude-to-Codex hand-offs, correlated and uncorrelated replies, and
+  Codex declining an instruction inside an untrusted message body. It ran against a test daemon with an in-memory key
+  and grant, not `oac start`, and is one run, not a gate verdict. The record is
+  [`G8-S6-2026-10-29.md`](https://github.com/RossGraeber/OAC/blob/main/docs/planning/gates/herdr-runs/G8-S6-2026-10-29.md).
 - **Interfaces 0.9** (PR #408): IFC-TRN-118 and IFC-TRN-119 (declared payload size and reliability), IFC-TRN-120 to
   IFC-TRN-125 (carrier appearance and the core's announcements). Interfaces 0.11 (0.10 from PR #424, 0.11 from PR #427), security 0.7 (PR #439; 0.6 from PR #427) and session-channels 0.4 (PR #427), and the MCP binding 0.5 (PR #454; 0.4 from PR #424) are in force.
 
@@ -41,7 +49,7 @@ check of the G10 verbs (`start --detach`, `status`, `sessions` with a real Claud
 - **Pairing verbs** (#437) and a verb that reads the daemon log. The daemon's `control` endpoint admits four concurrent connections (#438), and a process of the same user can stop the daemon (recorded as residuals in the risk register).
 - **Residuals in the daemon's code:** the hook connection lingers at most 3 seconds; the outbound relay bound is per
   stall, not hard (tracked in #414).
-- **The live legs:** operator runs; the live Claude Code leg has not run. The daemon test (`cli/tests/daemon.rs`) runs on Windows and Linux.
-- **The Codex endpoint:** there is no Codex adapter until G7 and G8.
+- **The live legs:** the G8 leg ran on Windows only, against the test daemon; the other platforms, a restarted Codex
+  server and the rest of G7 (#68) have not run. The daemon test (`cli/tests/daemon.rs`) runs on Windows and Linux.
 
 Do not read this page as a released product. There is no release yet.
